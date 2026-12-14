@@ -3,326 +3,84 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080b10">
 <title>FCLP Finder</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
-
-:root {
-  --bg:#080b10;
-  --panel:#101720;
-  --border:#202c37;
-  --green:#58d6a0;
-  --muted:#82909e;
-  --white:#edf3f7;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-body{
-  min-height:100vh;
-  background:var(--bg);
-  color:var(--white);
-  font-family:'Space Grotesk',sans-serif;
-  overflow-x:hidden;
-}
-body:before{
-  content:"";
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  background-image:
-    linear-gradient(#ffffff06 1px,transparent 1px),
-    linear-gradient(90deg,#ffffff06 1px,transparent 1px);
-  background-size:48px 48px;
-  mask-image:linear-gradient(to bottom,black,transparent 85%);
-}
-.glow{
-  position:fixed;
-  width:380px;height:380px;
-  border-radius:50%;
-  background:#1c9d7020;
-  filter:blur(100px);
-  top:15%;left:50%;
-  transform:translateX(-50%);
-  pointer-events:none;
-}
-header{
-  max-width:1100px;
-  margin:auto;
-  padding:23px 25px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  border-bottom:1px solid var(--border);
-  position:relative;
-}
-.brand{display:flex;align-items:center;gap:11px}
-.logo{
-  width:38px;height:38px;
-  border:1px solid #58d6a055;
-  border-radius:10px;
-  display:grid;place-items:center;
-  color:var(--green);
-  font-family:'DM Mono',monospace;
-  font-weight:bold;
-}
-.brand-name{font-size:17px;font-weight:700;letter-spacing:1px}
-.brand-sub{font:10px 'DM Mono';color:var(--muted);margin-top:3px}
-.status{
-  font:10px 'DM Mono';
-  color:var(--green);
-  border:1px solid #58d6a044;
-  background:#58d6a00c;
-  padding:8px 11px;
-  border-radius:30px;
-}
-main{
-  position:relative;
-  max-width:850px;
-  margin:95px auto 60px;
-  padding:0 22px;
-}
-.eyebrow{
-  color:var(--green);
-  font:11px 'DM Mono';
-  letter-spacing:2px;
-  text-align:center;
-  margin-bottom:22px;
-}
-h1{
-  font-size:clamp(38px,7vw,65px);
-  line-height:1.08;
-  letter-spacing:-3px;
-  text-align:center;
-  font-weight:600;
-}
-h1 span{color:var(--green)}
-.description{
-  color:var(--muted);
-  text-align:center;
-  max-width:480px;
-  margin:20px auto 36px;
-  line-height:1.8;
-  font-size:14px;
-}
-.search{
-  max-width:620px;
-  margin:auto;
-  background:#101720;
-  border:1px solid #2b3945;
-  border-radius:14px;
-  padding:8px;
-  display:flex;
-  gap:9px;
-  transition:.2s;
-}
-.search:focus-within{
-  border-color:var(--green);
-  box-shadow:0 0 25px #58d6a012;
-}
-.search-icon{
-  padding:13px 5px 13px 12px;
-  color:var(--green);
-  font-size:18px;
-}
-input{
-  background:transparent;
-  border:0;
-  outline:none;
-  color:white;
-  min-width:0;
-  flex:1;
-  font:14px 'DM Mono';
-}
-input::placeholder{color:#657381}
-button{
-  border:0;
-  background:var(--green);
-  color:#07130e;
-  padding:0 20px;
-  border-radius:9px;
-  font:600 12px 'Space Grotesk';
-  cursor:pointer;
-  transition:.2s;
-}
-button:hover{filter:brightness(1.1)}
-button:disabled{opacity:.5;cursor:wait}
-#result{
-  max-width:620px;
-  margin:18px auto;
-  font:12px 'DM Mono';
-  color:var(--muted);
-  text-align:center;
-}
-.features{
-  max-width:620px;
-  margin:65px auto 0;
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:12px;
-}
-.feature{
-  background:#101720a8;
-  border:1px solid var(--border);
-  border-radius:13px;
-  padding:21px 16px;
-  transition:.2s;
-}
-.feature:hover{
-  border-color:#58d6a055;
-  transform:translateY(-3px);
-}
-.feature-icon{font-size:20px;margin-bottom:16px;color:var(--green)}
-.feature h3{font-size:13px;margin-bottom:7px}
-.feature p{font-size:11px;color:var(--muted);line-height:1.6}
-.section-label{
-  font:10px 'DM Mono';
-  color:#657381;
-  letter-spacing:1px;
-  text-align:center;
-  margin-top:48px;
-}
-footer{
-  border-top:1px solid var(--border);
-  max-width:1100px;
-  margin:80px auto 0;
-  padding:25px;
-  display:flex;
-  justify-content:space-between;
-  color:#657381;
-  font:10px 'DM Mono';
-}
-@media(max-width:550px){
-  main{margin-top:75px}
-  .features{grid-template-columns:1fr}
-  .feature{display:flex;gap:15px;align-items:center}
-  .feature-icon{margin:0}
-  .search{gap:4px}
-  button{padding:0 12px}
-  footer{gap:15px;flex-wrap:wrap}
-}
+:root{--bg:#080b10;--panel:#101620;--line:#202b38;--text:#edf4f7;--muted:#82909f;--accent:#8af0c5}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#17332d 0%,transparent 42%),var(--bg);color:var(--text);font-family:'Space Grotesk',sans-serif;min-height:100vh}
+header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 7%;background:#080b10bb}
+.logo{font-size:20px;font-weight:700;letter-spacing:1px}.logo span{color:var(--accent)}
+.status{font:11px 'DM Mono';color:var(--accent);border:1px solid #285b49;padding:8px 12px;border-radius:30px}
+main{max-width:850px;margin:100px auto;padding:0 22px;text-align:center}
+.tag{font:11px 'DM Mono';color:var(--accent);letter-spacing:3px}
+h1{font-size:clamp(42px,8vw,76px);line-height:1.02;margin:22px 0 16px;letter-spacing:-3px}
+h1 span{color:var(--accent)}
+.sub{color:var(--muted);font-size:16px;line-height:1.7;max-width:520px;margin:0 auto 38px}
+.search{display:flex;gap:10px;padding:9px;background:#101620;border:1px solid #2b3a48;border-radius:15px;max-width:650px;margin:auto;box-shadow:0 20px 70px #0008}
+input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:white;padding:14px;font:15px 'DM Mono'}
+button{border:0;background:var(--accent);color:#07120e;font-weight:700;padding:0 23px;border-radius:10px;font:600 14px 'Space Grotesk';cursor:pointer}
+button:disabled{opacity:.6}
+#result{max-width:650px;margin:18px auto 0;text-align:left}
+.result{padding:18px;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--text);overflow-wrap:anywhere}
+.result a{color:var(--accent)}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:75px;text-align:left}
+.feature{background:#101620aa;border:1px solid var(--line);padding:22px;border-radius:14px}
+.feature b{display:block;margin:12px 0 7px}.feature p{color:var(--muted);font-size:13px;line-height:1.6;margin:0}
+footer{text-align:center;color:#647181;font:11px 'DM Mono';padding:45px 10px}
+@media(max-width:600px){main{margin:75px auto}.features{grid-template-columns:1fr;margin-top:45px}.search{flex-direction:column}button{padding:15px}header{padding:0 5%}}
 </style>
 </head>
 <body>
-<div class="glow"></div>
-
 <header>
-  <div class="brand">
-    <div class="logo">F</div>
-    <div>
-      <div class="brand-name">FCLP</div>
-      <div class="brand-sub">FINDER PLATFORM</div>
-    </div>
-  </div>
-  <div class="status">● SYSTEM ONLINE</div>
+<div class="logo">FCLP<span>.</span>FINDER</div>
+<div class="status">● SYSTEM ONLINE</div>
 </header>
-
 <main>
-  <div class="eyebrow">PUBLIC DATA INTELLIGENCE / 001</div>
-
-  <h1>Explore the <span>digital</span><br>world.</h1>
-
-  <p class="description">
-    A clean and powerful interface for exploring publicly
-    available TikTok profile information.
-  </p>
-
-  <form class="search" id="searchForm">
-    <div class="search-icon">@</div>
-    <input
-      id="username"
-      type="text"
-      placeholder="Enter TikTok username"
-      autocomplete="off"
-      maxlength="50"
-      required
-    >
-    <button id="searchButton" type="submit">SEARCH ↗</button>
-  </form>
-
-  <div id="result" aria-live="polite">
-    READY — WAITING FOR INPUT
-  </div>
-
-  <div class="features">
-    <div class="feature">
-      <div class="feature-icon">⌘</div>
-      <div>
-        <h3>Profile lookup</h3>
-        <p>Explore available public profile details.</p>
-      </div>
-    </div>
-
-    <div class="feature">
-      <div class="feature-icon">◈</div>
-      <div>
-        <h3>Analytics</h3>
-        <p>View available public account metrics.</p>
-      </div>
-    </div>
-
-    <div class="feature">
-      <div class="feature-icon">▤</div>
-      <div>
-        <h3>Video explorer</h3>
-        <p>Explore supported public video information.</p>
-      </div>
-    </div>
-  </div>
-
-  <div class="section-label">
-    SECURE INTERFACE · PUBLIC DATA ONLY · FCLP
-  </div>
+<div class="tag">FCLP INTELLIGENCE TOOLS</div>
+<h1>Find what<br>you're <span>looking for</span></h1>
+<p class="sub">A clean and simple username lookup tool. Enter a TikTok username to generate its public profile link.</p>
+<form class="search" id="searchForm">
+<input id="username" placeholder="Enter TikTok username..." maxlength="50" autocomplete="off">
+<button id="searchBtn" type="submit">SEARCH ↗</button>
+</form>
+<div id="result"></div>
+<section class="features">
+<div class="feature"><div>⌕</div><b>Username lookup</b><p>Check a username format and create its public profile link.</p></div>
+<div class="feature"><div>↗</div><b>Direct access</b><p>Open the matching public TikTok profile.</p></div>
+<div class="feature"><div>◈</div><b>Simple interface</b><p>A lightweight tool built for quick access.</p></div>
+</section>
 </main>
-
-<footer>
-  <span>© 2026 FCLP FINDER</span>
-  <span>ENGINEERED FOR THE WEB</span>
-</footer>
-
+<footer>FCLP FINDER · BUILT FOR EXPLORATION</footer>
 <script>
-const form = document.getElementById('searchForm');
-const input = document.getElementById('username');
-const result = document.getElementById('result');
-const button = document.getElementById('searchButton');
+const API="https://fclp-finder.namry92.workers.dev/api/profile";
+const form=document.getElementById("searchForm");
+const input=document.getElementById("username");
+const result=document.getElementById("result");
+const button=document.getElementById("searchBtn");
 
-form.addEventListener('submit', async (event) => {
-  event.preventDefault();
-
-  const username = input.value.trim().replace(/^@/, '');
-
-  if (!/^[a-zA-Z0-9._]{1,50}$/.test(username)) {
-    result.textContent = 'ERROR — INVALID USERNAME';
-    return;
-  }
-
-  button.disabled = true;
-  button.textContent = 'LOADING...';
-  result.textContent = 'SEARCH REQUEST PREPARED...';
-
-  try {
-    const response = await fetch(
-      `/api/profile?username=${encodeURIComponent(username)}`
-    );
-
-    if (!response.ok) {
-      throw new Error('API_NOT_READY');
-    }
-
-    const data = await response.json();
-
-    result.textContent = data.error
-      ? `ERROR — ${data.error}`
-      : 'PROFILE DATA RECEIVED';
-
-  } catch (error) {
-    result.textContent =
-      'API NOT CONNECTED — BACKEND SETUP REQUIRED';
-  } finally {
-    button.disabled = false;
-    button.textContent = 'SEARCH ↗';
-  }
+form.addEventListener("submit",async e=>{
+e.preventDefault();
+const username=input.value.trim().replace(/^@/,"");
+if(!username){result.innerHTML='<div class="result">Enter a username first.</div>';return}
+button.disabled=true;
+button.textContent="SEARCHING...";
+result.innerHTML='<div class="result">Checking username...</div>';
+try{
+const response=await fetch(API+"?username="+encodeURIComponent(username));
+const data=await response.json();
+if(!response.ok)throw new Error(data.error||"Lookup failed");
+result.innerHTML='<div class="result"><b>Profile link ready</b><p>@'+data.username+'</p><a href="'+data.profileUrl+'" target="_blank" rel="noopener noreferrer">Open TikTok profile ↗</a><p style="color:#82909f;font-size:12px">This tool generates a profile link. It does not retrieve profile statistics.</p></div>';
+}catch(err){
+result.innerHTML='<div class="result">Could not connect to the lookup service. Try again.</div>';
+}finally{
+button.disabled=false;
+button.textContent="SEARCH ↗";
+}
 });
 </script>
 </body>
 </html>
+
